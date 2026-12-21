@@ -2,9 +2,9 @@
 
 One encrypted private folder for any Linux machine. You run one script, then use two commands.
 
-![Daily use: unlock the vault, save a file, lock it again](docs/daily-use.png)
+![Lockdown: one script sets it up, then unlock-vault and lock-vault open and seal the folder](docs/lockdown.gif)
 
-The folder at `~/Private` is locked by default. Until you type the passphrase, nothing in it can be read, even from a desktop session that is already logged in. On disk the files sit in `~/.vault` with scrambled names, as the last line of the screenshot shows.
+The folder at `~/Private` is locked by default. Until you type the passphrase, nothing in it can be read, even from a desktop session that is already logged in. On disk the files sit in `~/.vault` with scrambled names.
 
 I wrote this so I can put the same private folder on any Linux machine in a single run. It wraps [gocryptfs](https://github.com/rfjakob/gocryptfs), which has had a security audit.
 
@@ -37,6 +37,8 @@ VAULT=~/.vault MOUNT=~/Private IDLE=10m bash lockdown-setup.sh
 ```
 
 ## Daily use
+
+![Daily use: unlock the vault, save a file, lock it again](docs/daily-use.png)
 
 ```bash
 unlock-vault     # type the passphrase; the vault opens at ~/Private
